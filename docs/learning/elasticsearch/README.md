@@ -2,6 +2,21 @@
 
 This directory is the source of truth for the Elasticsearch course.
 
+## Local Elasticsearch and Kibana
+
+Install Docker with Compose and allocate at least 4 GB of memory to Docker Desktop. The first run downloads images from Elastic's registry. From the repository root, start the single-node learning stack:
+
+```bash
+docker compose up -d
+```
+
+- Elasticsearch: <http://localhost:6027>
+- Kibana Dev Tools: <http://localhost:6028>
+
+Kibana starts after Elasticsearch is healthy and may take a few more minutes to become available. Elasticsearch data is stored in a named Docker volume and persists when the containers are stopped. Stop the stack with `docker compose down`; do not add `-v` unless you intend to delete the stored data.
+
+This stack disables authentication and TLS for local learning. Both published ports bind to localhost only, but containers on the same Docker network can also reach the services. Do not use this configuration for production or expose it to untrusted networks.
+
 ## Files
 
 - `ROADMAP.md` — fixed lesson order. Do not let an AI assistant invent or reorder lessons.
