@@ -2,24 +2,20 @@
 
 ## Current
 
-- Step: **7**
-- Lesson: **`match` vs `term`**
+- Step: **1**
+- Lesson: **What Elasticsearch is**
 - Status: **in-progress**
 - Mode: **Kibana / REST DSL first**
 
 ## Next
 
-- Step: **8**
-- Lesson: **`bool` queries — `must`, `should`, `filter`, `must_not`**
+- Step: **2**
+- Lesson: **Cluster, node, index, document**
 
 ## Last covered concepts
 
-- `text` is analyzed for full-text search.
-- `keyword` is intended for exact values, filtering, sorting, and aggregations.
-- `match` analyzes the query text.
-- `term` searches for an exact indexed term and does not perform normal full-text analysis.
-- `_source` is not necessarily identical to the indexed representation used by search.
+- The course has been restarted; no concepts have been covered in this pass yet.
 
 ## Advancement rule
 
-Do not change the current step to Step 8 merely because Step 8 appears in the roadmap. Advance only after the learner explicitly completes the Step 7 retry or clearly asks to move on.
+Advance to Step 2 only after the learner explicitly completes Step 1 or clearly asks to move on. Existing lesson artifacts are retained from the previous pass and do not indicate completion in this pass.
