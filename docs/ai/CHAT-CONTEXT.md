@@ -1,5 +1,11 @@
 # AI Engineering Base: project handoff
 
+## Update: 2026-12-23
+
+At Git HEAD `1904747cc445e744feee37876aeeeb7efd5a4966`, the working tree adds Elastic's `agent-skills` at `73360597b91126b30626295178c943d6df685795`: five allowlisted Elasticsearch specialist skills, with Apache-2.0 attribution and generated Copilot/Claude views. The local learning mentor remains canonical and controls curriculum and REST/Kibana-first teaching. The manager supports nested skill roots and ignores Windows zone sidecars without deleting them. Existing local course and mentor files were already untracked; include the mentor and its generated views when committing the updated mirror lock.
+
+Node 24.22.3: `pnpm ai:verify` passed (171 upstream and 346 generated files), `pnpm ai:test` passed (25 tests), and `pnpm security:scan --all` passed. Live Copilot/Claude discovery and cluster access were not tested. The older audit below is historical; its counts and technology scope predate this update.
+
 ## Snapshot and how to use this document
 
 - **Last updated:** 2026-12-20.

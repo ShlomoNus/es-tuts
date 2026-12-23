@@ -1,0 +1,11 @@
+# Step 1 lesson commands. Run matching load file first.
+# Local learning cluster only. Some lesson commands intentionally modify movies.
+
+# Step 1 — What Elasticsearch Is
+# Paste/run these requests in Kibana Dev Tools -> Console.
+
+# Elasticsearch server / cluster information
+GET /
+
+# Cluster health
+GET /_cluster/health

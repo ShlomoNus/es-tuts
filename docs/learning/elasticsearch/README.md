@@ -1,0 +1,34 @@
+# Elasticsearch Learning Workspace
+
+This directory is the source of truth for the Elasticsearch course.
+
+## Files
+
+- `ROADMAP.md` — fixed lesson order. Do not let an AI assistant invent or reorder lessons.
+- `STATE.md` — current lesson and next lesson.
+- `PROGRESS.md` — quick human-readable progress overview.
+- `LEARNING-RULES.md` — teaching and completion rules.
+- `ELASTIC-SKILLS.md` — recommended official Elastic skills and when to add them.
+- `kibana/` — two native Kibana Dev Tools files per lesson: commands and load.
+- `summaries/` — one summary file per completed/covered lesson.
+
+## Learning loop
+
+For every lesson:
+
+1. Read the lesson goal from `ROADMAP.md`.
+2. Explain one concept at a time.
+3. Use Kibana/REST DSL first.
+4. Ask the learner to predict important results before revealing them.
+5. Run or inspect the Kibana examples.
+6. Give a focused exercise.
+7. Update that lesson's Kibana file if new useful examples were added.
+8. Update that lesson's summary.
+9. Mark the step complete in `STATE.md` and `PROGRESS.md` only when the learner completes it.
+10. Continue only to the exact next lesson in `ROADMAP.md`.
+
+Node.js/TypeScript is deliberately later in the course. The REST DSL must be understood first.
+
+## Kibana setup and commands
+
+For every covered or newly started step, maintain one file in `docs/learning/elasticsearch/kibana/commands/` and one in `docs/learning/elasticsearch/kibana/load/`, with matching step number and slug and `.kibana` extension. Use native Dev Tools syntax. Load files independently restore the beginning of that step, including mappings, deterministic IDs, seed data and refresh when needed. Commands files preserve the lesson demonstrations, including intentional mapping changes when taught. Never run destructive setup automatically or against production; ask before resetting the local practice index. On a new PC or when repeating a lesson, direct the learner to the matching load file first. Do not advance course state merely because a load file was run.

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync, existsSync
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { stage, apply, safe, sha, generatedClaude, install, verify, sync } from './manage.mts';
+import { stage, apply, safe, sha, generatedClaude, install, verify, sync, buildVendor } from './manage.mts';
 import { scanText } from './secrets.mts';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -85,6 +85,44 @@ test('sync repairs a newly added canonical skill after explicit apply',()=>fixtu
   assert.throws(()=>verify(dir),/out of sync/);
   sync(dir); apply(dir); verify(dir);
 }));
+test('sync ignores Windows zone sidecars without changing them',{skip:process.platform==='win32'},()=>fixture(dir=>{
+  install(root,dir); apply(dir);
+  const sidecar=join(dir,'.ai/skills/tdd/SKILL.md:Zone.Identifier');
+  writeFileSync(sidecar,'zone metadata');
+  sync(dir);
+  assert.equal(existsSync(join(dir,'.ai-stage')),false);
+  verify(dir);
+  assert.equal(readFileSync(sidecar,'utf8'),'zone metadata');
+}));
+test('vendor imports only selected skills from a nested root and includes support files',async()=>{
+  const {spawnSync}=await import('node:child_process');
+  fixture(dir=>{
+    const checkout=join(dir,'checkouts','elastic');
+    const selected='skills/elasticsearch/elasticsearch-onboarding';
+    const other='skills/elasticsearch/elasticsearch-ingest';
+    mkdirSync(join(checkout,selected,'references'),{recursive:true});
+    mkdirSync(join(checkout,other),{recursive:true});
+    writeFileSync(join(checkout,selected,'SKILL.md'),'---\nname: elasticsearch-onboarding\ndescription: Onboarding\n---\nContent');
+    writeFileSync(join(checkout,selected,'references','guide.md'),'Guide');
+    writeFileSync(join(checkout,other,'SKILL.md'),'---\nname: elasticsearch-ingest\ndescription: Ingest\n---\nContent');
+    writeFileSync(join(checkout,'LICENSE'),'License');
+    const git=(args:string[])=>assert.equal(spawnSync('git',['-C',checkout,...args]).status,0);
+    git(['init','-q']);
+    git(['add','.']);
+    git(['-c','user.name=Test','-c','user.email=test@example.com','commit','-qm','fixture']);
+    git(['remote','add','origin','https://github.com/elastic/agent-skills.git']);
+    mkdirSync(join(dir,'.ai'));
+    writeFileSync(join(dir,'.ai/catalog.json'),JSON.stringify({schemaVersion:1,sources:[{
+      id:'elastic',url:'https://github.com/elastic/agent-skills.git',revision:'unused',
+      skillsRoot:'skills/elasticsearch',skills:['elasticsearch-onboarding']
+    }]}));
+    const {tree,lock}=buildVendor(dir,join(dir,'checkouts'));
+    assert.ok(tree.has('.ai/skills/elasticsearch-onboarding/references/guide.md'));
+    assert.ok(lock.files['.ai/skills/elasticsearch-onboarding/SKILL.md']);
+    assert.ok(lock.files['docs/ai/licenses/elastic-LICENSE']);
+    assert.equal([...tree.keys()].some(path=>path.includes('elasticsearch-ingest')),false);
+  });
+});
 test('secret scanner reports category but not key contents',()=>{
   const fake='gh'+'p_'+'a'.repeat(36);
   assert.deepEqual(scanText(fake),['GitHub token']);

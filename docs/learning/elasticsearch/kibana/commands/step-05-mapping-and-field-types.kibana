@@ -1,0 +1,74 @@
+# Step 5 lesson commands. Run matching load file first.
+# Local learning cluster only. Some lesson commands intentionally modify movies.
+
+GET /movies/_mapping
+
+DELETE /movies?ignore_unavailable=true
+
+PUT /movies
+{
+  "mappings": {
+    "properties": {
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "genre": {
+        "type": "keyword"
+      },
+      "year": {
+        "type": "integer"
+      },
+      "rating": {
+        "type": "float"
+      },
+      "isAvailable": {
+        "type": "boolean"
+      },
+      "releaseDate": {
+        "type": "date"
+      },
+      "actors": {
+        "type": "keyword"
+      }
+    }
+  }
+}
+
+GET /movies/_mapping
+
+PUT /movies/_doc/1
+{
+  "title": "Interstellar",
+  "genre": "sci-fi",
+  "year": 2014,
+  "rating": 8.7,
+  "isAvailable": true,
+  "releaseDate": "2014-11-07",
+  "actors": ["Matthew McConaughey", "Anne Hathaway"]
+}
+
+GET /movies/_doc/1
+
+# Add a new field to an existing mapping
+PUT /movies/_mapping
+{
+  "properties": {
+    "director": {
+      "type": "keyword"
+    }
+  }
+}
+
+GET /movies/_mapping
+
+# Try this separately to observe a mapping/parsing error:
+# POST /movies/_doc
+# {
+#   "title": "Bad Data",
+#   "year": "hello"
+# }

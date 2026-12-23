@@ -145,6 +145,19 @@
       "url": "https://github.com/microsoft/typescript-skills.git",
       "revision": "35428d815ecb88e60da545d15167c03a9a84d2fd",
       "skills": "typescript-plugin"
+    },
+    {
+      "id": "elastic",
+      "url": "https://github.com/elastic/agent-skills.git",
+      "revision": "73360597b91126b30626295178c943d6df685795",
+      "skillsRoot": "skills/elasticsearch",
+      "skills": [
+        "elasticsearch-onboarding",
+        "elasticsearch-index-design",
+        "elasticsearch-search-relevance",
+        "elasticsearch-reindex",
+        "elasticsearch-query-optimization"
+      ]
     }
   ]
 }

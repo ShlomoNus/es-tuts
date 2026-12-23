@@ -20,6 +20,8 @@ Matt Pocock is the preferred methodology for discovery, domain modeling, specs, 
 
 Use the Microsoft TypeScript skills for language/toolchain problems; use Awesome Copilot for supplementary specialist workflows. If overlapping, prefer Matt's engineering flow and the project's existing standards.
 
+For the Elasticsearch course, `elasticsearch-learning-mentor` controls the roadmap, state, lesson order, REST/Kibana-first teaching and course artifacts. Elastic's upstream skills supply specialist knowledge; their CLI/MCP workflows do not override the course's REST-first approach or grant permission to access or change a cluster.
+
 ## AI configuration
 
 The canonical customizations live under .ai/. AGENTS.md is cross-agent guidance. CLAUDE.md imports it; the .claude/skills, .claude/agents and .claude/rules files are generated compatibility views. Do not edit generated views independently. See docs/ai/maintenance.md.

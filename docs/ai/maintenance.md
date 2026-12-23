@@ -30,7 +30,7 @@ For custom agent-specific tools, extend the adapter mapping deliberately; generi
 
 ## Review and provenance
 
-The catalog identifies the three repositories and the relevant Awesome Copilot allowlist. It dynamically reads the **published** Matt Pocock plugin skills and Microsoft TypeScript pack; a newly published skill will be visible in the staged update before apply. Neither in-progress Matt skills nor unrelated framework, database and cloud resources are installed. Overlapping Awesome Copilot testing/refactoring/specification workflows were intentionally omitted in favor of Matt Pocock's methodology. The agent authoring and Markdown instructions are scoped; large framework-specific security or code-review instruction sets are not injected globally.
+The catalog identifies the upstream repositories and the Awesome Copilot and Elastic skill allowlists. It dynamically reads the **published** Matt Pocock plugin skills and Microsoft TypeScript pack; a newly published skill will be visible in the staged update before apply. Elastic skills are selected explicitly from `skills/elasticsearch` using `skillsRoot`. The local `elasticsearch-learning-mentor` owns course order, state, REST/Kibana-first teaching and artifacts; Elastic skills provide specialist knowledge. Their CLI/MCP instructions do not grant cluster access or override the course workflow. Neither in-progress Matt skills nor unrelated framework, database and cloud resources are installed. Overlapping Awesome Copilot testing/refactoring/specification workflows were intentionally omitted in favor of Matt Pocock's methodology. The agent authoring and Markdown instructions are scoped; large framework-specific security or code-review instruction sets are not injected globally.
 
 `plan` clones current upstream HEADs into temporary directories and reads files, never runs their scripts, and stages the selected assets together with derived Claude files. The lock tracks exact Git commits and SHA-256 per upstream file. The updater does not dynamically install plugins or third-party packages. Review all new scripts, permissions, external URLs, changed skill behavior and licensing before applying.
 
@@ -40,7 +40,8 @@ The catalog identifies the three repositories and the relevant Awesome Copilot a
 - `apply` refuses if any target or staged content changed since the plan, and if a local or unmanaged file would be overwritten. It preflights all changes before writing; it is not a filesystem transaction. Commit or back up your working tree first.
 - `discard` deletes the pending stage, not repository files.
 - `verify` detects missing/edited managed upstream files and Claude mirrors and computes the expected mirrors from the canonical tree.
-- For a reproducible refresh of the current locked revisions: `node scripts/ai/manage.mts plan --pinned`. To test with pre-cloned clean matching remotes: `node scripts/ai/manage.mts plan --from-local /path/to/checkouts` (folders matt, awesome, typescript). A no-change plan creates no stage; no apply is necessary.
+- For a reproducible refresh of the current locked revisions: `node scripts/ai/manage.mts plan --pinned`. To test with pre-cloned clean matching remotes: `node scripts/ai/manage.mts plan --from-local /path/to/checkouts` (folders matt, awesome, typescript, elastic). A no-change plan creates no stage; no apply is necessary.
+- Windows `:Zone.Identifier` sidecars are ignored during asset traversal and left untouched.
 - Template scripts and local policies are not upgraded by upstream plan; distribute changes to your base repo separately. Use Git history to review those changes.
 
 ## Existing repository merge guide
@@ -157,7 +158,7 @@ If the existing-project installer preserves an existing `.ai/security.json`, rev
 
 ## Technology profiles
 
-Only TypeScript and pnpm are selected. Add future React, Node/Express, PostgreSQL, MongoDB, Elasticsearch, AWS, Docker, advanced testing or other recommendations when a repo actually uses them. Add verified skill names/agent mappings/scoped instructions to the catalog or author project-local files; stage and inspect the resulting changes. Don't set framework-specific guidance globally by default.
+TypeScript, pnpm and selected Elasticsearch specialist skills are configured. Add future React, Node/Express, PostgreSQL, MongoDB, AWS, Docker, advanced testing or other recommendations when a repo actually uses them. Add verified skill names/agent mappings/scoped instructions to the catalog or author project-local files; stage and inspect the resulting changes. Don't set framework-specific guidance globally by default.
 
 ## Verify the AI clients
 
@@ -172,5 +173,6 @@ Only TypeScript and pnpm are selected. Add future React, Node/Express, PostgreSQ
 - Matt Pocock: https://github.com/mattpocock/skills — published engineering/productivity skill list from its plugin manifest. docs/agents/domain.md and triage-labels.md derive from its setup skill.
 - Awesome Copilot contributors: https://github.com/github/awesome-copilot — selected skills, instructions and source agent bodies, and secret-pattern inspiration: https://github.com/github/awesome-copilot/tree/main/hooks/secrets-scanner
 - Microsoft TypeScript team: https://github.com/microsoft/typescript-skills — official TypeScript plugin skill folders.
+- Elastic: https://github.com/elastic/agent-skills — five selected Elasticsearch skills; Apache-2.0 license in [elastic-LICENSE](licenses/elastic-LICENSE).
 - Actual imported commits and file digests: .ai/upstreams.lock.json. License copies: docs/ai/licenses/.
 - Client formats: https://docs.github.com/en/copilot/reference/customization-cheat-sheet and https://code.claude.com/docs/en/features-overview

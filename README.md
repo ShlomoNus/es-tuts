@@ -46,7 +46,7 @@ You can optionally add the template's ai:* scripts to your existing package.json
 ## Update with review
 
 ```bash
-pnpm ai:plan   # clone three upstream repositories; stage exact changes
+pnpm ai:plan   # clone catalog upstream repositories; stage exact changes
 # Inspect .ai-stage/plan.json, payload, and proposed upstream lock.
 pnpm ai:apply  # explicit confirmation; don't run until reviewed
 pnpm ai:verify
@@ -60,6 +60,7 @@ On an installed existing repository without package script aliases, use `node sc
 - Complete published Matt Pocock skill pack (27 engineering/productivity skills; excludes upstream experimental/misc folders).
 - Official Microsoft TypeScript skill pack (6 skills).
 - Curated Awesome Copilot engineering resources (16 skills, 7 agents, 3 scoped instructions).
+- Five selected official Elastic Elasticsearch specialist skills; the local learning mentor controls the course.
 - Local TypeScript/pnpm instructions, Jira planner agent and two Copilot prompts that are converted to Claude commands as skills.
 - Shared root AGENTS.md, CLAUDE.md import, generated Claude compatibility views, Jira Cloud MCP endpoint configuration, advisory quality checks, and a shared secret scanner with opt-in Git hooks.
 - Source catalog and exact revision/file-hash locks. Source licenses in docs/ai/licenses.

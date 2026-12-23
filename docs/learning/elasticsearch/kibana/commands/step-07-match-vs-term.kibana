@@ -1,0 +1,103 @@
+# Step 7 lesson commands. Run matching load file first.
+# Local learning cluster only. Some lesson commands intentionally modify movies.
+
+# Verify all five documents
+GET /movies/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+# 1. match on text: finds Matrix titles
+GET /movies/_search
+{
+  "query": {
+    "match": {
+      "title": "matrix"
+    }
+  }
+}
+
+# 2. Query analysis means uppercase still works with the standard analyzer
+GET /movies/_search
+{
+  "query": {
+    "match": {
+      "title": "MATRIX"
+    }
+  }
+}
+
+# 3. Multiple words: default match behavior is broadly OR-like
+GET /movies/_search
+{
+  "query": {
+    "match": {
+      "title": "matrix reloaded"
+    }
+  }
+}
+
+# 4. Require both analyzed terms
+GET /movies/_search
+{
+  "query": {
+    "match": {
+      "title": {
+        "query": "matrix reloaded",
+        "operator": "and"
+      }
+    }
+  }
+}
+
+# 5. term on keyword: exact structured value
+GET /movies/_search
+{
+  "query": {
+    "term": {
+      "genre": "sci-fi"
+    }
+  }
+}
+
+# 6. Exact title through the keyword multi-field
+GET /movies/_search
+{
+  "query": {
+    "term": {
+      "title.keyword": "The Matrix"
+    }
+  }
+}
+
+# 7. Different exact keyword value: should not match "The Matrix"
+GET /movies/_search
+{
+  "query": {
+    "term": {
+      "title.keyword": "matrix"
+    }
+  }
+}
+
+# 8. Interesting experiment: 'matrix' is an indexed term in the analyzed text field
+GET /movies/_search
+{
+  "query": {
+    "term": {
+      "title": "matrix"
+    }
+  }
+}
+
+# 9. There is normally no single indexed term "The Matrix" in the analyzed title field
+GET /movies/_search
+{
+  "query": {
+    "term": {
+      "title": "The Matrix"
+    }
+  }
+}

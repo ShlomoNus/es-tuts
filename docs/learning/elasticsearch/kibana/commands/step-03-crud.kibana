@@ -1,0 +1,88 @@
+# Step 3 lesson commands. Run matching load file first.
+# Local learning cluster only. Some lesson commands intentionally modify movies.
+
+# Step 3 — CRUD
+# Kibana Dev Tools syntax.
+
+# Create/index with an explicit _id
+PUT /movies/_doc/1
+{
+  "title": "Interstellar",
+  "year": 2014,
+  "genre": "sci-fi"
+}
+
+# Read by _id
+GET /movies/_doc/1
+
+# Let Elasticsearch generate _id
+POST /movies/_doc
+{
+  "title": "The Matrix",
+  "year": 1999,
+  "genre": "sci-fi"
+}
+
+# Full replacement of _source for _id=1
+PUT /movies/_doc/1
+{
+  "title": "Interstellar",
+  "year": 2015
+}
+
+GET /movies/_doc/1
+
+# Restore a fuller document for the partial-update example
+PUT /movies/_doc/1
+{
+  "title": "Interstellar",
+  "year": 2014,
+  "genre": "sci-fi"
+}
+
+# Partial update
+POST /movies/_update/1
+{
+  "doc": {
+    "year": 2015
+  }
+}
+
+GET /movies/_doc/1
+
+# Create-only: fails with a conflict if _id already exists
+PUT /movies/_create/2
+{
+  "title": "The Godfather",
+  "year": 1972,
+  "genre": "crime"
+}
+
+# Delete one document
+DELETE /movies/_doc/1
+
+GET /movies/_doc/1
+
+# Final practice dataset
+PUT /movies/_doc/1
+{
+  "title": "Interstellar",
+  "year": 2014,
+  "genre": "sci-fi"
+}
+
+PUT /movies/_doc/2
+{
+  "title": "The Matrix",
+  "year": 2000,
+  "genre": "sci-fi"
+}
+
+PUT /movies/_doc/3
+{
+  "title": "The Godfather",
+  "year": 1972,
+  "genre": "crime"
+}
+
+POST /movies/_refresh

@@ -1,0 +1,7 @@
+# Step 1 standalone starting state.
+# WARNING: deletes the movies practice index. Local learning cluster only.
+# Run all requests in order in Kibana Dev Tools.
+
+DELETE /movies?ignore_unavailable=true
+
+GET /_cluster/health

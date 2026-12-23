@@ -1,0 +1,64 @@
+# Step 7 standalone starting state.
+# WARNING: deletes the movies practice index. Local learning cluster only.
+# Run all requests in order in Kibana Dev Tools.
+
+DELETE /movies?ignore_unavailable=true
+
+PUT /movies
+{
+  "mappings": {
+    "properties": {
+      "title": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "genre": {
+        "type": "keyword"
+      },
+      "year": {
+        "type": "integer"
+      }
+    }
+  }
+}
+
+PUT /movies/_doc/1
+{
+  "title": "The Matrix",
+  "genre": "sci-fi",
+  "year": 1999
+}
+
+PUT /movies/_doc/2
+{
+  "title": "The Matrix Reloaded",
+  "genre": "sci-fi",
+  "year": 2003
+}
+
+PUT /movies/_doc/3
+{
+  "title": "Reloaded",
+  "genre": "action",
+  "year": 2015
+}
+
+PUT /movies/_doc/4
+{
+  "title": "Interstellar",
+  "genre": "sci-fi",
+  "year": 2014
+}
+
+PUT /movies/_doc/5
+{
+  "title": "The Godfather",
+  "genre": "crime",
+  "year": 1972
+}
+
+POST /movies/_refresh

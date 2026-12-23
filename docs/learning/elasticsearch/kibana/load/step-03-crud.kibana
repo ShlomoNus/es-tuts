@@ -1,0 +1,16 @@
+# Step 3 standalone starting state.
+# WARNING: deletes the movies practice index. Local learning cluster only.
+# Run all requests in order in Kibana Dev Tools.
+
+DELETE /movies?ignore_unavailable=true
+
+PUT /movies
+
+PUT /movies/_doc/1
+{
+  "title": "Interstellar",
+  "year": 2014,
+  "genre": "sci-fi"
+}
+
+POST /movies/_refresh

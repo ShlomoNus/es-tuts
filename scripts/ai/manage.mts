@@ -9,7 +9,7 @@ type Tree = Map<string, Buffer>;
 type Hashes = Record<string, string>;
 type Lock = { schemaVersion: 1; sources?: Record<string, {url: string; revision: string}>; files: Hashes };
 type AgentSpec = { file: string; slug: string; copilotTools: string[]; claudeTools: string[] };
-type Source = { id: string; url: string; revision: string; skills: string[] | 'matt-plugin' | 'typescript-plugin'; instructions?: string[]; agents?: AgentSpec[] };
+type Source = { id: string; url: string; revision: string; skills: string[] | 'matt-plugin' | 'typescript-plugin'; skillsRoot?: string; instructions?: string[]; agents?: AgentSpec[] };
 type Catalog = { schemaVersion: 1; sources: Source[] };
 type Change = { path: string; before: string | null; after: string | null; action: 'create' | 'update' | 'delete' };
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -52,7 +52,9 @@ function walk(root: string, path: string): Tree {
   const visit = (rel: string) => {
     const item = safe(root, rel);
     const stat = lstatSync(item);
-    if (stat.isDirectory()) for (const name of readdirSync(item).sort()) visit(rel + '/' + name);
+    if (stat.isDirectory()) for (const name of readdirSync(item).sort()) {
+      if (!name.endsWith(':Zone.Identifier')) visit(rel + '/' + name);
+    }
     else if (stat.isFile()) put(result, rel, readFileSync(item));
     else throw Error('Unsupported file: ' + item);
   };
@@ -170,7 +172,7 @@ function buildVendor(root: string, local?: string, pinned = false): {tree: Tree;
       } else if (source.skills === 'typescript-plugin') {
         const parent = 'plugins/typescript/skills';
         skills = readdirSync(safe(dir,parent)).filter(p=>existsSync(safe(dir,parent+'/'+p+'/SKILL.md'))).map(p=>parent+'/'+p);
-      } else skills = source.skills.map(name=>'skills/'+name);
+      } else skills = source.skills.map(name=>(source.skillsRoot || 'skills')+'/'+name);
       for (const path of skills) {
         const dest = '.ai/skills/'+basename(path);
         copyTree(dir,path,dest,tree);
