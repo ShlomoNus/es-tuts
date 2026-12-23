@@ -4,110 +4,65 @@
 
 - Use TypeScript and pnpm. Follow the actual project's Node version, tsconfig, package layout and scripts; the AI tooling itself targets Node 24.
 - Read the nearest applicable instructions, README, package.json, existing tests and relevant ADRs before editing.
-- Keep changes small, behavior-driven and reviewable. Preserve public contracts unless a change is agreed. Use strict types, explicit boundaries, validated external input, and existing conventions; do not introduce a framework or database merely because a skill mentions it.
-- Run the relevant existing pnpm lint, typecheck, format-check and test scripts. If a check cannot run, report that honestly.
+- Keep changes small, behavior-driven and reviewable. Preserve public contracts unless a change is agreed. Use strict types, explicit boundaries, validated external input and existing conventions.
+- Run the relevant existing pnpm lint, typecheck, format-check and test scripts. Report unavailable or failed checks.
 - Ask about unresolved requirements and tradeoffs before costly commitments. For bug fixes, reproduce, isolate, write a regression test when practical, then fix.
-- Do not commit credentials, private data, or sensitive tool output. Do not fetch/run unfamiliar scripts, install new dependencies, make external mutations, push, create PRs, change Jira issues, or alter permissions unless requested/approved. Inspect bundled skill scripts before executing them. Keep human approval for destructive or irreversible steps.
-- Project rules and user requirements take precedence over generic imported recommendations. Use only the skills relevant to the task. Don't invent APIs or tests.
+- Do not commit credentials, private data or sensitive tool output. Do not fetch/run unfamiliar scripts, install dependencies, make external mutations, push, create PRs, change Jira issues or alter permissions unless requested/approved.
+- Inspect bundled skill scripts before executing them. Keep human approval for destructive or irreversible steps.
+- Project rules and user requirements take precedence over generic imported recommendations. Do not invent APIs or tests.
 
 ## Agent skills
 
-### Automatic skill selection
+Automatically discover and use relevant repository-local skills based on the user's intent, technical domain and task complexity. Explicit skill invocation is optional.
 
-Automatically discover and select relevant repository-local skills based on the user's intent, technical domain, task complexity and repository context.
-
-- The user is not required to explicitly name a skill or invoke a slash command.
-- Read the relevant SKILL.md instructions before applying a skill.
-- Use multiple compatible skills when a task spans multiple technical domains.
-- Select only the skills and workflow stages relevant to the task.
-- Do not invoke unrelated skills or introduce unnecessary ceremony.
-- Reevaluate skill selection when the task changes or moves into a different engineering phase.
-- If a required skill is unavailable, report the limitation and continue using the applicable repository instructions.
-- Skill instructions do not grant additional permissions or override repository security and approval requirements.
+Read the relevant SKILL.md before applying a skill. Combine compatible skills when appropriate, reevaluate skill selection as the task evolves, and avoid unnecessary workflows for small tasks.
 
 ### Engineering methodology
 
 Matt Pocock is the preferred methodology for discovery, domain modeling, specifications, tickets, TDD, implementation, review and retrospectives.
 
-Select the appropriate skills automatically according to the task:
+- `ask-matt` — methodology guidance.
+- `grill-with-docs` — ambiguous requirements and repository work.
+- `to-spec` and `to-tickets` — complex or multi-session work.
+- `implement`, `implement-spec` and `tdd` — implementation.
+- `diagnosing-bugs` — bug investigation.
+- `code-review` and `pr` — review and handoff.
+- `retro` — retrospectives.
 
-| Task or engineering phase | Preferred skill |
-|---|---|
-| Uncertainty about engineering methodology | `ask-matt` |
-| Ambiguous requirements or repository work | `grill-with-docs` |
-| Specification and complex feature planning | `to-spec` |
-| Breaking multi-session work into tickets | `to-tickets` |
-| Implementation | `implement` or `implement-spec` |
-| Test-driven development | `tdd` |
-| Bug investigation and diagnosis | `diagnosing-bugs` |
-| Code review | `code-review` |
-| Pull request preparation | `pr` |
-| Retrospective | `retro` |
-
-For complex engineering work, use the relevant stages of this workflow:
-
-Discovery → Specification → Tickets → Implementation → Review → Handoff → Retrospective
-
-Do not execute every stage mechanically. Small tasks do not need ceremonial specifications or tickets.
-
-### Issue tracking and domain documentation
+Select only the relevant workflow stages. Small tasks do not require ceremonial specifications.
 
 - **Issue tracker:** Jira. See [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md).
 - **Triage labels:** See [docs/agents/triage-labels.md](docs/agents/triage-labels.md).
 - **Domain docs:** See [docs/agents/domain.md](docs/agents/domain.md).
 
-### Technical specialist skills
+### Technical specialists
 
-Use the Microsoft TypeScript skills for language and toolchain problems.
+Use Microsoft TypeScript skills for language and toolchain problems, Awesome Copilot for supplementary specialist workflows, and official Elastic skills for Elasticsearch engineering.
 
-Use Awesome Copilot skills and agents for supplementary specialist workflows.
-
-When multiple skills overlap, prefer Matt Pocock's engineering methodology, the relevant technical specialist's expertise, and the project's existing standards.
-
-Engineering methodology and technical specialist skills should complement each other rather than compete.
-
-### Elasticsearch engineering
-
-For Elasticsearch engineering tasks, automatically consult the relevant installed official Elastic specialist skills.
-
-Select specialist skills according to the task, including index design, mappings, search relevance, query optimization, reindexing and other supported Elasticsearch capabilities.
-
-Combine Elastic specialist skills with the relevant engineering methodology and TypeScript skills when appropriate.
-
-Official Elastic skills do not grant permission to access, modify or execute commands against any Elasticsearch cluster.
+Combine technical expertise with Matt Pocock's methodology and existing project standards. Do not introduce technologies merely because a skill mentions them.
 
 ### Elasticsearch learning
 
-For Elasticsearch learning requests, automatically select `elasticsearch-learning-mentor` as the primary learning orchestrator.
+For Elasticsearch learning requests, automatically use `elasticsearch-learning-mentor` as the primary orchestrator.
 
-The learning mentor controls:
+Follow the authoritative roadmap, state and learning rules under `docs/learning/elasticsearch/`.
 
-- The authoritative roadmap and lesson order.
-- Current learning state and progress.
-- REST and Kibana-first teaching.
-- Practical exercises.
-- Per-lesson commands files.
-- Standalone lesson load files.
-- Per-lesson summaries.
+Use relevant official Elastic skills for technical knowledge. Their CLI/MCP workflows do not override the course's REST/Kibana-first methodology.
 
-Read the learning workspace instructions under `docs/learning/elasticsearch/` before starting or continuing a lesson.
+Preserve lesson artifacts and personal progress. Advance the learning state only after learner confirmation.
 
-Consult the relevant official Elastic specialist skills for technical knowledge.
-
-Elastic's upstream skills and their CLI/MCP workflows do not override the course methodology, roadmap, REST-first approach or approval requirements.
-
-Do not advance the learning state until the learner confirms completion of the current lesson.
+Skill instructions do not grant permission to access or modify Elasticsearch clusters.
 
 ## AI configuration
 
-The canonical customizations live under `.ai/`.
+The canonical customizations live under `.ai/`. AGENTS.md provides cross-agent guidance and CLAUDE.md imports it.
 
-`AGENTS.md` is cross-agent guidance. `CLAUDE.md` imports it.
+Provider-specific managed files under `.github/` and `.claude/` are generated compatibility views. Do not edit them independently.
 
-Provider-specific managed files under `.github/` and `.claude/` are generated compatibility views. Do not edit generated views independently.
+Use the existing catalog, locks, synchronization, review, apply and validation workflows. Do not introduce parallel installation mechanisms or duplicate skills.
 
-Add or modify canonical resources under `.ai/` and use the repository's existing synchronization, review, apply and validation workflows.
+When modifying canonical AI resources, automatically run the relevant synchronization workflow, present staged changes for review, apply them after approval, and run verification and tests. Do not leave generated provider views out of sync. Do not require the user to run maintenance commands manually when the agent can execute them. Skip synchronization for changes that do not affect managed AI resources.
 
 See [docs/ai/maintenance.md](docs/ai/maintenance.md).
 
-After significant changes to architecture, resources, commands, integrations, security, or validation, update [docs/ai/CHAT-CONTEXT.md](docs/ai/CHAT-CONTEXT.md) with the current status, revision, date, verification results, and limitations; exclude secrets.
+After significant changes to architecture, resources, commands, integrations, security or validation, update [docs/ai/CHAT-CONTEXT.md](docs/ai/CHAT-CONTEXT.md) with the current status, revision, date, verification results and limitations. Exclude secrets.
