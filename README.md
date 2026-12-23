@@ -6,7 +6,11 @@ Reusable, repository-local AI engineering configuration for **GitHub Copilot** (
 
 - Git, Node.js 24+ and pnpm for the template commands.
 - Current GitHub Copilot or Claude Code installation and appropriate account/license.
-- Network access to GitHub only for upstream updates; installation from this bundled template works offline.
+- Network access to GitHub for upstream updates and to Elastic's registry for the first Docker image pull; installation from this bundled template works offline.
+
+## Elasticsearch learning stack
+
+Run the local Elasticsearch and Kibana stack with Docker Compose; see the [learning workspace setup](docs/learning/elasticsearch/README.md#local-elasticsearch-and-kibana) for commands and safety notes.
 
 ## New projects — GitHub template
 

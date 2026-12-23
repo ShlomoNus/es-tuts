@@ -1,5 +1,9 @@
 # AI Engineering Base: project handoff
 
+## Update: local learning stack
+
+At Git HEAD `9ec957dde2d882bfc5ec6142af0a6a7b101492de` on 2026-12-23, the working tree adds a Docker Compose Elasticsearch/Kibana learning stack on localhost ports 6027/6028. It disables security for local use and persists Elasticsearch data in a named volume. Docker Compose config validation and explicit port, version, dependency and persistence checks passed. Docker Desktop's engine was unavailable here, so runtime startup remains unverified; see the learning workspace README for operation and safety notes.
+
 ## Update: 2026-12-23
 
 At Git HEAD `1904747cc445e744feee37876aeeeb7efd5a4966`, the working tree adds Elastic's `agent-skills` at `73360597b91126b30626295178c943d6df685795`: five allowlisted Elasticsearch specialist skills, with Apache-2.0 attribution and generated Copilot/Claude views. The local learning mentor remains canonical and controls curriculum and REST/Kibana-first teaching. The manager supports nested skill roots and ignores Windows zone sidecars without deleting them. Existing local course and mentor files were already untracked; include the mentor and its generated views when committing the updated mirror lock.
