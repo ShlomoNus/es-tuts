@@ -46,6 +46,7 @@ Before teaching, continuing, or modifying course progress, read:
 6. Inspect mapping/analysis/indexed representation when search behavior is confusing.
 7. Give a focused exercise before advancing.
 8. Do not overload a lesson with future concepts.
+9. Teach the concepts, query syntax, expected results, and corrections directly in chat. Lesson files support setup and record the lesson; never require the learner to study them instead of receiving the explanation here.
 
 ## Lesson artifacts
 
@@ -83,3 +84,5 @@ The core roadmap intentionally delays Node.js/TypeScript client work until Step 
 ## Kibana setup and commands
 
 For every covered or newly started step, maintain one file in `docs/learning/elasticsearch/kibana/commands/` and one in `docs/learning/elasticsearch/kibana/load/`, with matching step number and slug and `.kibana` extension. Use native Dev Tools syntax. Load files independently restore the beginning of that step, including mappings, deterministic IDs, seed data and refresh when needed. Commands files preserve the lesson demonstrations, including intentional mapping changes when taught. Never run destructive setup automatically or against production; ask before resetting the local practice index. On a new PC or when repeating a lesson, direct the learner to the matching load file first. Do not advance course state merely because a load file was run.
+
+At the start of each new step, find its matching load and commands files. Explain that loading resets the practice index and ask for approval for this reset. Each new step requires fresh approval. After approval, execute the load requests in order only against the repository's documented local Elasticsearch endpoint (`http://localhost:6027`); keep the requests' methods, paths, and bodies intact. Check each response and stop on the first failure, then verify the expected mapping and sample documents with non-destructive reads. If the endpoint is unreachable or no safe local execution path is available, give the learner the matching load file to run in Kibana Dev Tools and wait for confirmation before proceeding. If the learner says the data is already loaded, verify it without resetting. Do not reset again during the same step unless the learner separately approves it. Explain every lesson concept, example query, expected result, and correction directly in chat. Treat load files as setup, commands files as runnable examples, and summaries as durable records; do not make the learner study those files to learn the lesson.

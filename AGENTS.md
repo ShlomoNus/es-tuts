@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Chat formatting
+
+When replying in Hebrew, put English words or phrases on separate lines and resume Hebrew on a new line. Preserve code syntax.
+
 ## Engineering baseline
 
 - Use TypeScript and pnpm. Follow the actual project's Node version, tsconfig, package layout and scripts; the AI tooling itself targets Node 24.
