@@ -1,5 +1,11 @@
 # AI Engineering Base: project handoff
 
+## Update: approved per-step Elasticsearch reset workflow
+
+At Git HEAD `d9846751d16255b3081435b7d57664bd8df6205f` (2026-12-24), the working tree updates the canonical Elasticsearch learning mentor, course rules and learning README. Starting a new step now requires learner approval before resetting; after approval, the mentor targets only the documented local Elasticsearch endpoint, runs the load requests in order, checks responses and verifies the restored state. If safe local access is unavailable, the learner runs the matching file in Kibana Dev Tools. Teaching remains interactive in chat, one concept at a time.
+
+The Step 8 load was approved and run against the local endpoint. The Elasticsearch product header was confirmed; all setup requests succeeded; the index has five sample documents and the expected `title`, `genre` and `year` mapping. `node.exe scripts/ai/manage.mts verify` passed (171 upstream files and 348 Claude compatibility files), the AI tests passed (24 passed, 1 skipped), and `git diff --check` passed. The Step 8 bool examples have not yet been run; interactive practice remains in progress.
+
 ## Update: local learning stack
 
 At Git HEAD `9ec957dde2d882bfc5ec6142af0a6a7b101492de` on 2026-12-23, the working tree adds a Docker Compose Elasticsearch/Kibana learning stack on localhost ports 6027/6028. It disables security for local use and persists Elasticsearch data in a named volume. Docker Compose config validation and explicit port, version, dependency and persistence checks passed. Docker Desktop's engine was unavailable here, so runtime startup remains unverified; see the learning workspace README for operation and safety notes.
