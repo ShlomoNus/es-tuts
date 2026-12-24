@@ -2,7 +2,7 @@
 
 ## Status
 
-Current lesson retry is still in progress.
+Completed.
 
 ## Goal
 
