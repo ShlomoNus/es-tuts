@@ -234,6 +234,16 @@ Continue my Elasticsearch course.
 
 ### Local Elasticsearch and Kibana
 
+Manage the local stack from the repository root:
+
+```bash
+pnpm run docker:start
+pnpm run docker:stop
+pnpm run docker:restart
+```
+
+Start runs Docker Compose in the background. Stop removes the containers and network but preserves the Elasticsearch data volume. Restart runs the stop script, then runs the start script only if stopping succeeds.
+
 | Service | Address |
 |---|---|
 | Elasticsearch | http://localhost:8200 |
