@@ -32,7 +32,7 @@ GET /movies/_search
             "title": "matrix"
           }
         }
-      ],
+      ],`
       "filter": [
         {
           "term": {
