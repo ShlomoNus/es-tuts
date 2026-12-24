@@ -1,0 +1,149 @@
+# Step 8 lesson commands. Run matching load file first.
+# Local learning cluster only.
+
+# Verify the five sample movies
+GET /movies/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+# 1. must: both clauses are required and contribute to relevance scoring
+# Returns The Matrix and The Matrix Reloaded
+GET /movies/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "title": "matrix"
+          }
+        },
+        {
+          "term": {
+            "genre": "sci-fi"
+          }
+        }
+      ]
+    }
+  }
+}
+
+# 2. should by itself: either clause may match
+# Returns The Matrix, The Matrix Reloaded, and Interstellar
+GET /movies/_search
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "match": {
+            "title": "matrix"
+          }
+        },
+        {
+          "match": {
+            "title": "interstellar"
+          }
+        }
+      ]
+    }
+  }
+}
+
+# 3. filter: all conditions are required, but do not contribute to _score
+# Returns The Matrix Reloaded and Interstellar with _score 0
+GET /movies/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "genre": "sci-fi"
+          }
+        },
+        {
+          "range": {
+            "year": {
+              "gte": 2000
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+# 4. must_not: exclude matching documents
+# Returns every movie except The Godfather
+GET /movies/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match_all": {}
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "genre": "crime"
+          }
+        }
+      ]
+    }
+  }
+}
+
+# 5. should is optional by default when must or filter is present.
+# Both Matrix movies match; The Matrix Reloaded scores higher for the should clause.
+GET /movies/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "title": "matrix"
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "title": "reloaded"
+          }
+        }
+      ]
+    }
+  }
+}
+
+# 6. minimum_should_match makes the should condition required
+# Returns only The Matrix Reloaded
+GET /movies/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "title": "matrix"
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "title": "reloaded"
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

@@ -2,17 +2,17 @@
 
 ## Current
 
-- Step: **7**
-- Lesson: **`match` vs `term`**
+- Step: **8**
+- Lesson: **`bool` queries — `must`, `should`, `filter`, `must_not`**
 - Status: **in-progress**
 - Mode: **Kibana / REST DSL first**
 
 ## Next
 
-- Step: **8**
-- Lesson: **`bool` queries — `must`, `should`, `filter`, `must_not`**
+- Step: **9**
+- Lesson: **`multi_match` and multi-field search**
 
-## Last covered concepts
+## Last completed lesson concepts — Step 7
 
 - `text` is analyzed for full-text search.
 - `keyword` is intended for exact values, filtering, sorting, and aggregations.
@@ -22,4 +22,4 @@
 
 ## Advancement rule
 
-Do not change the current step to Step 8 merely because Step 8 appears in the roadmap. Advance only after the learner explicitly completes the Step 7 retry or clearly asks to move on.
+Do not change the current step merely because the next step appears in the roadmap. Advance only after the learner explicitly completes the current lesson or clearly asks to move on.

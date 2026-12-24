@@ -8,11 +8,12 @@
 - [x] Step 4 — `_search` and result anatomy
 - [x] Step 5 — Mapping and field types
 - [x] Step 6 — Analysis and analyzers
-- [ ] Step 7 — `match` vs `term` — **current retry / in progress**
+- [x] Step 7 — `match` vs `term`
+- [ ] Step 8 — `bool`: `must`, `should`, `filter`, `must_not` — **current / in progress**
 
 ## Next
 
-- [ ] Step 8 — `bool`: `must`, `should`, `filter`, `must_not`
+- [ ] Step 9 — `multi_match` and multi-field search
 
 ## Later
 
